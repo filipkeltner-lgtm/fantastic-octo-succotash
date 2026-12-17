@@ -6,8 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#06060e">
-<link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>FILIP — Daily OS</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -231,7 +231,7 @@ body { font-family: 'Outfit', sans-serif; color: var(--text); min-height: 100vh;
 .j-entry-body.open { display: block; }
 .j-field-label { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); opacity: 0.7; margin-bottom: 3px; margin-top: 10px; }
 .j-field-label:first-child { margin-top: 0; }
-.j-field-text { font-size: 12.5px; color: var(--t2); line-height: 1.6; }
+.j-field-text { font-size: 12.5px; color: var(--t2); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* STATS */
 .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px 14px; }
@@ -240,7 +240,7 @@ body { font-family: 'Outfit', sans-serif; color: var(--text); min-height: 100vh;
 .stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: var(--t3); text-transform: uppercase; letter-spacing: 0.12em; margin-top: 4px; }
 .heatmap { padding: 0 16px; margin-bottom: 14px; }
 .hm-bars { display: flex; gap: 5px; align-items: flex-end; height: 72px; margin-bottom: 5px; }
-.hm-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; }
+.hm-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
 .hm-bar { width: 100%; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, var(--lime), rgba(184,245,58,0.25)); min-height: 2px; }
 .hm-day { font-family: 'JetBrains Mono', monospace; font-size: 8px; color: var(--t3); text-align: center; margin-top: 4px; }
 .habit-bars { padding: 0 16px; margin-bottom: 14px; }
@@ -252,6 +252,10 @@ body { font-family: 'Outfit', sans-serif; color: var(--text); min-height: 100vh;
 .invest-card { margin: 0 16px 14px; background: var(--s1); border: 1px solid var(--border); border-left: 2px solid var(--teal); border-radius: var(--rsm); padding: 14px; }
 .invest-label { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 5px; }
 .invest-text { font-size: 12.5px; color: var(--t2); line-height: 1.6; }
+.backup-btns { display: flex; gap: 10px; margin-top: 12px; }
+.backup-btn { flex: 1; background: var(--s2); color: var(--text); border: 1px solid var(--border2); border-radius: var(--rxs); padding: 13px; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; }
+.backup-btn.main { background: var(--lime); border-color: var(--lime); color: #06060e; }
+.backup-btn:active { opacity: 0.85; }
 </style>
 </head>
 <body>
@@ -299,7 +303,7 @@ body { font-family: 'Outfit', sans-serif; color: var(--text); min-height: 100vh;
     <div class="prog-box" style="--p:0"><div class="prog-val" style="color:var(--teal)" id="prog-pct">0%</div><div class="prog-lbl">Complete</div></div>
   </div>
 
-  <div class="section"><div class="sec-label"><span class="sec-tag tg-lime" id="morning-tag">🌅 Morning</span><span class="sec-time" id="morning-time">04:45 – 06:30</span></div><div class="card" id="list-morning"></div></div>
+  <div class="section"><div class="sec-label"><span class="sec-tag tg-lime" id="morning-tag">🌅 Morning</span><span class="sec-time" id="morning-time">05:30 – 06:30</span></div><div class="card" id="list-morning"></div></div>
   <div class="section"><div class="sec-label"><span class="sec-tag tg-gold">☀️ Daytime</span><span class="sec-time" id="day-time">08:00 – 19:00</span></div><div class="card" id="list-day"></div></div>
   <div class="section"><div class="sec-label"><span class="sec-tag tg-teal">🌙 Evening</span><span class="sec-time" id="evening-time">21:00 – 21:45</span></div><div class="card" id="list-evening"></div></div>
   <div class="section"><div class="sec-label"><span class="sec-tag tg-red">⚡ Daily habits</span></div><div class="card"><div class="chip-grid" id="list-daily"></div></div></div>
@@ -395,6 +399,15 @@ body { font-family: 'Outfit', sans-serif; color: var(--text); min-height: 100vh;
     <div class="habit-bars" id="habit-bars"></div>
     <div class="section"><div class="sec-label"><span class="sec-tag tg-teal">📈 Today's investing focus</span></div></div>
     <div class="invest-card"><div class="invest-label">Daily reminder</div><div class="invest-text" id="invest-tip"></div></div>
+    <div class="section"><div class="sec-label"><span class="sec-tag tg-teal">💾 Backup</span></div></div>
+    <div class="invest-card">
+      <div class="invest-text">Your history is stored only on this phone. Export a file to keep a copy, or import one here. Importing adds to what you have and never deletes days.</div>
+      <div class="backup-btns">
+        <button class="backup-btn main" onclick="exportBackup()">Export</button>
+        <button class="backup-btn" onclick="document.getElementById('backup-file').click()">Import</button>
+      </div>
+      <input type="file" id="backup-file" accept=".json,application/json" style="display:none" onchange="importBackup(this)">
+    </div>
   </div>
 </div>
 
@@ -410,11 +423,10 @@ body { font-family: 'Outfit', sans-serif; color: var(--text); min-height: 100vh;
 // ─── HABIT DEFINITIONS ───
 const WEEKDAY = {
   morning: [
-    { id:'wake',      icon:'💧', name:'Wake up + water',       sub:'Hydrate immediately',              time:'04:45' },
-    { id:'train',     icon:'🏃', name:'Training',              sub:'Run 3.2km @ 5:30/km or strength',  time:'04:55' },
-    { id:'shower',    icon:'🚿', name:'Cold shower',           sub:'5 min max',                        time:'05:20' },
-    { id:'read',      icon:'📖', name:'Reading',               sub:'25–30 min',                        time:'05:25' },
-    { id:'breakfast', icon:'🍳', name:'Breakfast',             sub:'Eat well, no rush',                time:'06:00' },
+    { id:'wake',      icon:'💧', name:'Wake up + water',       sub:'Hydrate immediately',              time:'05:30' },
+    { id:'train',     icon:'🏃', name:'Training',              sub:'20 min — 3.2km run or strength',   time:'05:35' },
+    { id:'shower',    icon:'🚿', name:'Cold shower',           sub:'5 min max',                        time:'05:55' },
+    { id:'breakfast', icon:'🍳', name:'Breakfast',             sub:'Eat well, no rush',                time:'06:05' },
     { id:'leave',     icon:'🎒', name:'Leave for school',      sub:'On time',                          time:'06:30' },
   ],
   day: [
@@ -429,7 +441,8 @@ const WEEKDAY = {
     { id:'creatine',  icon:'💊', name:'Creatine',              sub:'Take with water',                  time:'21:00' },
     { id:'meditate',  icon:'🧘', name:'Meditation',            sub:'10 min — breath focus',            time:'21:10' },
     { id:'hygiene',   icon:'✨', name:'Skincare & hygiene',    sub:'',                                 time:'21:15' },
-    { id:'sleep',     icon:'😴', name:'Asleep by 21:45',       sub:'7h15 to 04:45',                    time:'21:30' },
+    { id:'read',      icon:'📖', name:'Reading',               sub:'20 min instead of the phone',                   time:'21:25' },
+    { id:'sleep',     icon:'😴', name:'Asleep by 21:45',       sub:'7h45 to 05:30',                    time:'21:45' },
   ],
   daily: [
     { id:'noporn',    icon:'🚫', name:'No porn' },
@@ -460,7 +473,7 @@ const SATURDAY = {
     { id:'creatine',  icon:'💊', name:'Creatine',              sub:'Take with water',                  time:'21:00' },
     { id:'meditate',  icon:'🧘', name:'Meditation',            sub:'10 min — breath focus',            time:'21:10' },
     { id:'hygiene',   icon:'✨', name:'Skincare & hygiene',    sub:'',                                 time:'21:15' },
-    { id:'sleep',     icon:'😴', name:'Asleep by 21:45',       sub:'7h15 to 06:00',                    time:'21:30' },
+    { id:'sleep',     icon:'😴', name:'Asleep by 21:45',       sub:'8h15 to 06:00',                    time:'21:45' },
   ],
   daily: [
     { id:'noporn',    icon:'🚫', name:'No porn' },
@@ -491,7 +504,7 @@ const SUNDAY = {
     { id:'creatine',  icon:'💊', name:'Creatine',              sub:'Take with water',                  time:'21:00' },
     { id:'meditate',  icon:'🧘', name:'Meditation',            sub:'10 min — breath focus',            time:'21:10' },
     { id:'hygiene',   icon:'✨', name:'Skincare & hygiene',    sub:'',                                 time:'21:15' },
-    { id:'sleep',     icon:'😴', name:'Asleep by 21:45',       sub:'7h15 to 06:00',                    time:'21:30' },
+    { id:'sleep',     icon:'😴', name:'Asleep by 21:45',       sub:'7h45 to 05:30',                    time:'21:45' },
   ],
   daily: [
     { id:'noporn',    icon:'🚫', name:'No porn' },
@@ -537,9 +550,12 @@ const VIRTUAL_HABITS = [
 let state = {}, calYear, calMonth, catchupOpen = false;
 
 // ─── SCHOOL BREAK ───
-// No school / no "leave for school" until this date (summer holidays)
-const SCHOOL_BREAK_UNTIL = new Date(2026, 7, 31, 23, 59, 59); // Aug 31, 2026
-function isSchoolBreak() { return new Date() <= SCHOOL_BREAK_UNTIL; }
+// No school / no "leave for school" on these days. Checked against the day being
+// scored, so old days keep their score when a break starts or ends.
+const SCHOOL_BREAKS = [
+  { from:'2026-07-01', to:'2026-08-31' }, // summer holidays
+];
+function isSchoolBreak(key = todayKey()) { return SCHOOL_BREAKS.some(b => key >= b.from && key <= b.to); }
 
 // ─── FOOTBALL SEASON ───
 // Match is only "on" 22 Aug – 15 Nov, and 15 Mar – 15 Jun (repeats every year)
@@ -560,13 +576,13 @@ function getDayMode(date) {
 
 function getTodayMode() { return getDayMode(new Date()); }
 
-function getHabits(mode) {
+function getHabits(mode, key = todayKey()) {
   let H;
   if (mode === 'saturday') H = SATURDAY;
   else if (mode === 'sunday') H = SUNDAY;
   else H = WEEKDAY;
 
-  if (isSchoolBreak()) {
+  if (isSchoolBreak(key)) {
     H = {
       ...H,
       morning: H.morning.filter(h => h.id !== 'leave'),
@@ -574,7 +590,7 @@ function getHabits(mode) {
     };
   }
 
-  if (mode === 'saturday' && !isFootballSeason()) {
+  if (mode === 'saturday' && !isFootballSeason(dateFromKey(key))) {
     H = {
       ...H,
       day: H.day
@@ -589,7 +605,7 @@ function getHabits(mode) {
 }
 
 function getAllHabits(mode, key) {
-  const H = getHabits(mode);
+  const H = getHabits(mode, key);
   let list = [...H.morning, ...H.day, ...H.evening, ...H.daily, ...VIRTUAL_HABITS];
   if (key && key < NEW_HABITS_CUTOFF) {
     list = list.filter(h => !NEW_EXCLUDE_IDS.has(h.id));
@@ -605,7 +621,11 @@ function dateFromKey(k) { const [y,m,d] = k.split('-').map(Number); return new D
 function yesterdayKey() { const d = new Date(); d.setDate(d.getDate() - 1); return dateKey(d); }
 function stateFor(k) { if (!state[k]) state[k] = {habits:{}, water:0, journal:{}, mode:getDayMode(dateFromKey(k)), screentime:0, sleepMinutes:0}; return state[k]; }
 function dayState() { return stateFor(todayKey()); }
-function loadState() { try { const r = localStorage.getItem('filip_v5'); state = r ? JSON.parse(r) : {}; } catch { state = {}; } }
+function loadState() { 
+  const r = localStorage.getItem('filip_v5');
+  try { state = r ? JSON.parse(r) : {}; }
+  catch { localStorage.setItem('filip_v5_damaged', r); state = {}; } // keep a copy, never overwrite it silently
+}
 
 // Recompute the auto-derived habit flags from the widget values.
 // Must run BEFORE the done/total count for the day is calculated.
@@ -614,9 +634,19 @@ function updateDerivedHabits(d) {
   const sleepMin = d.sleepMinutes || 0;
   d.habits['sleepdur'] = sleepMin >= SLEEP_OK_MIN && sleepMin <= SLEEP_OK_MAX;
   const screenMin = d.screentime || 0;
-  d.habits['screenok'] = screenMin < SCREEN_GOAL_MIN;
+  d.habits['screenok'] = screenMin > 0 && screenMin < SCREEN_GOAL_MIN; // 0 = not logged yet
 }
 function saveState() { localStorage.setItem('filip_v5', JSON.stringify(state)); }
+
+function esc(t) { return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+// Done / total for one day
+function modeOf(k) { return state[k]?.mode || getDayMode(dateFromKey(k)); }
+function dayScore(k) {
+  const total = getAllHabits(modeOf(k), k).length;
+  const done = Math.min(Object.values(state[k]?.habits || {}).filter(Boolean).length, total);
+  return { done, total, counts: done / total >= STREAK_THRESHOLD };
+}
 
 function ckSVG(sz=12, col='#06060e') {
   return `<svg width="${sz}" height="${sz}" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -626,13 +656,9 @@ function ckSVG(sz=12, col='#06060e') {
 function calcStreak() {
   let streak = 0;
   const check = new Date();
-  while (true) {
-    const k = dateKey(check);
-    if (!state[k]) break;
-    const mode = state[k].mode || getDayMode(check);
-    const total = getAllHabits(mode, k).length;
-    const cnt = Object.values(state[k].habits||{}).filter(Boolean).length;
-    if (cnt / total < STREAK_THRESHOLD) break;
+  // Today is still in progress: it adds to the streak but can't break it yet
+  if (!dayScore(dateKey(check)).counts) check.setDate(check.getDate() - 1);
+  while (state[dateKey(check)] && dayScore(dateKey(check)).counts) {
     streak++;
     check.setDate(check.getDate() - 1);
   }
@@ -683,7 +709,7 @@ function renderToday() {
     badge.className = 'mode-badge mode-weekday';
     badge.textContent = '💼 Weekday mode';
     heroImg.src = 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=860&q=80&auto=format&fit=crop';
-    document.getElementById('morning-time').textContent = '04:45 – 06:30';
+    document.getElementById('morning-time').textContent = '05:30 – 06:30';
   }
 
   document.getElementById('list-morning').innerHTML = H.morning.map(h => renderRow(h, d.habits[h.id])).join('');
@@ -691,7 +717,7 @@ function renderToday() {
   document.getElementById('list-evening').innerHTML = H.evening.map(h => renderRow(h, d.habits[h.id])).join('');
   document.getElementById('list-daily').innerHTML   = H.daily.map(h => renderChip(h, d.habits[h.id])).join('');
 
-  const done = Object.values(d.habits).filter(Boolean).length;
+  const done = Math.min(Object.values(d.habits).filter(Boolean).length, TOTAL);
   const pct  = Math.round(done / TOTAL * 100);
   document.getElementById('prog-done').textContent = done;
   document.getElementById('prog-left').textContent = TOTAL - done;
@@ -702,7 +728,7 @@ function renderToday() {
   renderWater();
   renderSleep();
   renderScreentime();
-  loadJournal();
+  if (journalKey !== todayKey()) loadJournal();
   renderCatchup();
 }
 
@@ -776,7 +802,8 @@ function renderScreentime() {
   const fill = document.getElementById('screen-fill');
   fill.style.width = (pct * 100) + '%';
   let color = 'var(--lime)';
-  if (m >= SCREEN_GOAL_MIN + 90) color = 'var(--red)';
+  if (m === 0) color = 'var(--t3)';
+  else if (m >= SCREEN_GOAL_MIN + 90) color = 'var(--red)';
   else if (m >= SCREEN_GOAL_MIN) color = 'var(--gold)';
   fill.style.background = color;
   valEl.style.color = color;
@@ -799,10 +826,7 @@ function renderStreak() {
     const d = new Date(); d.setDate(d.getDate() - i);
     const k = dateKey(d);
     const isToday = k === today;
-    const mode = state[k]?.mode || getDayMode(d);
-    const total = getAllHabits(mode, k).length;
-    const cnt = state[k] ? Object.values(state[k].habits||{}).filter(Boolean).length : 0;
-    const counts = cnt / total >= STREAK_THRESHOLD;
+    const { counts } = dayScore(k);
     const dot = document.createElement('div');
     dot.className = 'sdot' + (isToday ? ' today' : (counts ? ' on' : ''));
     el.appendChild(dot);
@@ -810,25 +834,40 @@ function renderStreak() {
 }
 
 // ─── JOURNAL ───
+const J_FIELDS = ['happened', 'better', 'short', 'long'];
+let journalKey = null; // the day whose text is in the boxes
+
+function setToday() {
+  const now = new Date();
+  document.getElementById('today-date').textContent =
+    `${DAYS[now.getDay()]} ${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+}
+
 function loadJournal() {
+  journalKey = todayKey();
+  setToday();
   const j = dayState().journal || {};
-  document.getElementById('j-happened').value = j.happened || '';
-  document.getElementById('j-better').value   = j.better   || '';
-  document.getElementById('j-short').value    = j.short    || '';
-  document.getElementById('j-long').value     = j.long     || '';
+  J_FIELDS.forEach(f => { document.getElementById('j-' + f).value = j[f] || ''; });
+}
+
+// Runs on every keystroke, so text is never lost. Saves to the day the text
+// was started on, even if midnight passes while writing.
+function storeJournal() {
+  const d = stateFor(journalKey);
+  d.journal = {};
+  J_FIELDS.forEach(f => { d.journal[f] = document.getElementById('j-' + f).value; });
+  d.habits['journal'] = J_FIELDS.some(f => d.journal[f]);
+  saveState();
 }
 
 function saveJournal() {
-  const d = dayState();
-  d.journal = {
-    happened: document.getElementById('j-happened').value,
-    better:   document.getElementById('j-better').value,
-    short:    document.getElementById('j-short').value,
-    long:     document.getElementById('j-long').value,
-  };
-  d.habits['journal'] = !!(d.journal.happened || d.journal.better || d.journal.short || d.journal.long);
-  saveState(); renderToday();
+  storeJournal(); renderToday();
   showToast('Journal saved ✓');
+}
+
+// New day while the app stayed open
+function checkNewDay() {
+  if (journalKey !== todayKey() && document.activeElement?.tagName !== 'TEXTAREA') renderToday();
 }
 
 // ─── CATCH-UP (yesterday) ───
@@ -873,6 +912,9 @@ function renderCatchup() {
   }).join('');
 
   const jwrap = document.getElementById('catchup-journal-wrap');
+  // Ticking a habit redraws this card: leave a form that is already there alone
+  if (journalMissing && jwrap.dataset.key === yKey) return;
+  jwrap.dataset.key = journalMissing ? yKey : '';
   if (journalMissing) {
     jwrap.innerHTML = `<button class="catchup-journal-btn" onclick="toggleCatchupJournal()">✍️ Write yesterday's journal</button>
       <div id="catchup-journal-form" style="display:none">
@@ -922,11 +964,9 @@ function renderWeekBoxes() {
     const d = new Date(today); d.setDate(today.getDate() - i);
     const k = dateKey(d);
     if (state[k]) {
-      const mode = state[k].mode || getDayMode(d);
-      const total = getAllHabits(mode, k).length;
-      const c = Object.values(state[k].habits||{}).filter(Boolean).length;
-      done += c; poss += total;
-      if (c / total >= STREAK_THRESHOLD) active++;
+      const sc = dayScore(k);
+      done += sc.done; poss += sc.total;
+      if (sc.counts) active++;
     }
   }
   const avg = poss > 0 ? Math.round(done / poss * 100) : 0;
@@ -949,13 +989,13 @@ function renderCalendar() {
   for (let d = 1; d <= dim; d++) {
     const k = `${calYear}-${p2(calMonth+1)}-${p2(d)}`;
     const el = document.createElement('div');
-    const cnt = state[k] ? Object.values(state[k].habits||{}).filter(Boolean).length : 0;
+    const { done: cnt, total } = dayScore(k);
     const isToday = k === today;
     const isFuture = new Date(calYear, calMonth, d) > new Date();
     let cls = 'ccell';
     if (isFuture) cls += ' future';
     else if (isToday) cls += ' today';
-    else if (cnt >= getAllHabits(state[k]?.mode || 'weekday', k).length) cls += ' full';
+    else if (cnt >= total) cls += ' full';
     else if (cnt > 0) cls += ' part';
     el.className = cls;
     el.innerHTML = `<span>${d}</span>${cnt > 0 && !isFuture ? '<div class="ccell-dot"></div>' : ''}`;
@@ -973,9 +1013,8 @@ function renderJournalEntries() {
   if (!keys.length) { el.innerHTML = '<div style="color:var(--t3);font-size:13px;padding:8px 0">No entries yet — start today.</div>'; return; }
   el.innerHTML = keys.map(k => {
     const s = state[k]; const j = s?.journal || {};
-    const mode = s?.mode || 'weekday';
-    const total = getAllHabits(mode, k).length;
-    const cnt = Object.values(s?.habits||{}).filter(Boolean).length;
+    const mode = modeOf(k);
+    const { done: cnt, total } = dayScore(k);
     const hasJ = j.happened || j.better || j.short || j.long;
     if (cnt === 0 && !hasJ) return '';
     const pct = Math.round(cnt / total * 100);
@@ -993,10 +1032,10 @@ function renderJournalEntries() {
         <div class="j-entry-chevron">▼</div>
       </div>
       <div class="j-entry-body" id="ebody-${k}">
-        ${j.happened ? `<div class="j-field-label">What happened</div><div class="j-field-text">${j.happened}</div>` : ''}
-        ${j.better   ? `<div class="j-field-label">What could be better</div><div class="j-field-text">${j.better}</div>` : ''}
-        ${j.short    ? `<div class="j-field-label">Short-term goals</div><div class="j-field-text">${j.short}</div>` : ''}
-        ${j.long     ? `<div class="j-field-label">Long-term goals</div><div class="j-field-text">${j.long}</div>` : ''}
+        ${j.happened ? `<div class="j-field-label">What happened</div><div class="j-field-text">${esc(j.happened)}</div>` : ''}
+        ${j.better   ? `<div class="j-field-label">What could be better</div><div class="j-field-text">${esc(j.better)}</div>` : ''}
+        ${j.short    ? `<div class="j-field-label">Short-term goals</div><div class="j-field-text">${esc(j.short)}</div>` : ''}
+        ${j.long     ? `<div class="j-field-label">Long-term goals</div><div class="j-field-text">${esc(j.long)}</div>` : ''}
         ${!hasJ ? '<div class="j-field-text" style="color:var(--t3);font-size:11px">No journal written this day.</div>' : ''}
       </div>
     </div>`;
@@ -1023,21 +1062,19 @@ function jumpToEntry(k) {
 function renderStats() {
   const keys = Object.keys(state);
   const streak = calcStreak();
-  let best = 0, cur = 0;
+  let best = 0, cur = 0, prev = null;
   [...keys].sort().forEach(k => {
-    const mode = state[k]?.mode || 'weekday';
-    const total = getAllHabits(mode, k).length;
-    const c = Object.values(state[k]?.habits||{}).filter(Boolean).length;
-    if (c / total >= STREAK_THRESHOLD) { cur++; best = Math.max(best, cur); } else cur = 0;
+    const before = dateFromKey(k); before.setDate(before.getDate() - 1);
+    if (prev !== dateKey(before)) cur = 0; // a skipped day ends the run
+    cur = dayScore(k).counts ? cur + 1 : 0;
+    best = Math.max(best, cur);
+    prev = k;
   });
-  const totalH = keys.reduce((a,k) => a + Object.values(state[k]?.habits||{}).filter(Boolean).length, 0);
-  const totalPoss = keys.reduce((a,k) => a + getAllHabits(state[k]?.mode||'weekday', k).length, 0);
+  const scores = keys.map(dayScore);
+  const totalH = scores.reduce((a,x) => a + x.done, 0);
+  const totalPoss = scores.reduce((a,x) => a + x.total, 0);
   const avg = totalPoss > 0 ? Math.round(totalH / totalPoss * 100) : 0;
-  const activeDays = keys.filter(k => {
-    const mode = state[k]?.mode || 'weekday';
-    const total = getAllHabits(mode, k).length;
-    return Object.values(state[k]?.habits||{}).filter(Boolean).length / total >= STREAK_THRESHOLD;
-  }).length;
+  const activeDays = scores.filter(x => x.counts).length;
 
   document.getElementById('stat-grid').innerHTML = `
     <div class="stat-card"><div class="stat-val">${streak}</div><div class="stat-lbl">Current streak</div></div>
@@ -1069,12 +1106,10 @@ function renderStats() {
   for (let i = 6; i >= 0; i--) {
     const d = new Date(); d.setDate(d.getDate() - i);
     const k = dateKey(d);
-    const mode = state[k]?.mode || getDayMode(d);
-    const total = getAllHabits(mode, k).length;
-    const cnt = state[k] ? Object.values(state[k].habits||{}).filter(Boolean).length : 0;
+    const { done: cnt, total } = dayScore(k);
     const h = Math.max(3, Math.round((cnt / total) * 100));
     const bw = document.createElement('div'); bw.className = 'hm-bar-wrap';
-    bw.innerHTML = `<div class="hm-bar" style="height:${h}%;margin-top:${100-h}%"></div>`;
+    bw.innerHTML = `<div class="hm-bar" style="height:${h}%"></div>`;
     barsEl.appendChild(bw);
     const dw = document.createElement('div'); dw.style.cssText = 'flex:1;text-align:center';
     dw.innerHTML = `<div class="hm-day">${DAYS[d.getDay()].slice(0,2)}</div>`;
@@ -1083,12 +1118,10 @@ function renderStats() {
 
   // Use weekday habits for the bar chart (most comprehensive)
   const allH = getAllHabits('weekday', todayKey());
-  const eligibleDays = keys.filter(k => k >= NEW_HABITS_CUTOFF);
+  const idsByDay = new Map(keys.map(k => [k, new Set(getAllHabits(modeOf(k), k).map(h => h.id))]));
   document.getElementById('habit-bars').innerHTML = allH.map(h => {
-    // New items only existed from NEW_HABITS_CUTOFF onward, so only count
-    // days from then on — otherwise all the older days with no chance to
-    // log them would drag the percentage down artificially.
-    const relevantKeys = NEW_EXCLUDE_IDS.has(h.id) ? eligibleDays : keys;
+    // Only count days on which this habit was actually on the list
+    const relevantKeys = keys.filter(k => idsByDay.get(k).has(h.id));
     const cnt = relevantKeys.filter(k => state[k]?.habits?.[h.id]).length;
     const pct = relevantKeys.length > 0 ? Math.round(cnt / relevantKeys.length * 100) : 0;
     return `<div class="hbar-row">
@@ -1099,6 +1132,61 @@ function renderStats() {
   }).join('');
 
   document.getElementById('invest-tip').textContent = TIPS[new Date().getDate() % TIPS.length];
+}
+
+// ─── BACKUP ───
+async function exportBackup() {
+  const name = `filip-backup-${todayKey()}.json`;
+  const text = JSON.stringify({ app:'filip-daily-os', version:1, exported:new Date().toISOString(), days:state });
+  const file = new File([text], name, { type:'application/json' });
+  if (navigator.canShare?.({ files:[file] })) {
+    try { await navigator.share({ files:[file] }); return; }
+    catch (e) { if (e.name === 'AbortError') return; } // closed the share sheet
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  showToast('Backup exported ✓');
+}
+
+function cleanDay(k, raw) {
+  const num = v => Number.isFinite(v) && v > 0 ? v : 0;
+  const day = { habits:{}, journal:{}, water:num(raw.water), screentime:num(raw.screentime), sleepMinutes:num(raw.sleepMinutes),
+    mode: ['weekday','saturday','sunday'].includes(raw.mode) ? raw.mode : getDayMode(dateFromKey(k)) };
+  Object.entries(raw.habits || {}).forEach(([id, v]) => { if (/^[a-z0-9_-]+$/i.test(id)) day.habits[id] = !!v; });
+  J_FIELDS.forEach(f => { if (typeof raw.journal?.[f] === 'string') day.journal[f] = raw.journal[f]; });
+  return day;
+}
+
+// Same day on both sides: keep every tick, and what is on this phone wins otherwise
+function mergeDay(mine, theirs) {
+  const out = { ...theirs, ...mine, habits:{ ...theirs.habits }, journal:{ ...theirs.journal } };
+  Object.entries(mine.habits || {}).forEach(([id, v]) => { out.habits[id] = !!(v || out.habits[id]); });
+  J_FIELDS.forEach(f => { if (mine.journal?.[f]) out.journal[f] = mine.journal[f]; });
+  ['water','screentime','sleepMinutes'].forEach(f => { out[f] = mine[f] || theirs[f]; });
+  return out;
+}
+
+async function importBackup(input) {
+  const file = input.files[0]; input.value = '';
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (data?.app !== 'filip-daily-os' || !data.days) throw new Error('not a backup');
+    const next = { ...state };
+    let n = 0;
+    Object.entries(data.days).forEach(([k, raw]) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !raw || typeof raw !== 'object') return;
+      const day = cleanDay(k, raw);
+      next[k] = next[k] ? mergeDay(next[k], day) : day;
+      n++;
+    });
+    state = next; saveState();
+    journalKey = null; // reload today's text
+    renderToday(); renderStats();
+    showToast(`${n} days imported ✓`);
+  } catch { showToast('Not a valid backup file'); }
 }
 
 // ─── NAV ───
@@ -1122,14 +1210,16 @@ function showToast(msg) {
 function init() {
   const now = new Date();
   calYear = now.getFullYear(); calMonth = now.getMonth();
-  document.getElementById('today-date').textContent =
-    `${DAYS[now.getDay()]} ${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`;
   loadState();
   renderToday();
+  J_FIELDS.forEach(f => document.getElementById('j-' + f).addEventListener('input', storeJournal));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNewDay(); });
+  setInterval(checkNewDay, 60000);
+  navigator.storage?.persist?.().catch(() => {}); // ask the browser not to clear our data
 }
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
 init();

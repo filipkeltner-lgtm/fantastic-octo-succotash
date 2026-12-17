@@ -1,12 +1,26 @@
-const CACHE = 'filip-v1';
-const FILES = ['/index.html', '/manifest.json'];
+// Always try the newest version first; the saved copy is only for being offline.
+const CACHE = 'filip-v2';
+const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
+  self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
 });
 
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('filip-') && k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
 self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
   e.respondWith(
-    caches.match(e.request).then(r => r || fetch(e.request))
+    fetch(e.request.url, { cache: 'no-cache' }).then(r => {
+      if (r.ok) { const copy = r.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(e.request, copy))); }
+      return r;
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || Response.error()))
   );
 });
