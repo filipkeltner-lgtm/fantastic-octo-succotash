@@ -351,6 +351,7 @@ body { font-family: 'Outfit', sans-serif; color: var(--text); min-height: 100vh;
     <div class="card">
       <div class="journal-body">
         <div class="jprompt"><div class="jlabel">What happened today</div><textarea class="jinput" id="j-happened" placeholder="Key moments, wins, challenges..." rows="2"></textarea></div>
+        <div class="jprompt"><div class="jlabel">What did I do better than yesterday?</div><textarea class="jinput" id="j-improved" placeholder="One thing, even a small one..." rows="2"></textarea></div>
         <div class="jprompt"><div class="jlabel">What could have been better</div><textarea class="jinput" id="j-better" placeholder="Be honest with yourself..." rows="2"></textarea></div>
         <div class="jprompt"><div class="jlabel">Short-term goals</div><textarea class="jinput" id="j-short" placeholder="This week / month..." rows="2"></textarea></div>
         <div class="jprompt"><div class="jlabel">Long-term goals</div><textarea class="jinput" id="j-long" placeholder="1 year / 5 years..." rows="2"></textarea></div>
@@ -434,6 +435,8 @@ const WEEKDAY = {
     { id:'sport',     icon:'⚽', name:'Football / Gym',         sub:'Home by 18:30–19:00',              time:'16:10' },
     { id:'selfedu',   icon:'🧠', name:'Self-education',        sub:'Learn something new',              time:'' },
     { id:'maturita',  icon:'🎓', name:'Prep maturita',         sub:'Study for the exam',               time:'' },
+    { id:'language',  icon:'🗣️', name:'Language learning',     sub:'English or German',                time:'' },
+    { id:'podcast',   icon:'🎧', name:'Listen to a podcast',   sub:'Learn while you walk or travel',   time:'' },
   ],
   evening: [
     { id:'winddown',  icon:'🌙', name:'Wind down',             sub:'Dim lights, calm mode',            time:'21:00' },
@@ -455,17 +458,18 @@ const WEEKDAY = {
 
 const SATURDAY = {
   morning: [
-    { id:'wake',      icon:'💧', name:'Wake up + water',       sub:'Hydrate immediately',              time:'06:00' },
-    { id:'train',     icon:'🏃', name:'Training',              sub:'Run 3.2km @ 5:30/km or strength',  time:'06:10' },
-    { id:'shower',    icon:'🚿', name:'Cold shower',           sub:'5 min max',                        time:'06:35' },
-    { id:'read',      icon:'📖', name:'Reading',               sub:'25–30 min',                        time:'06:40' },
-    { id:'breakfast', icon:'🍳', name:'Breakfast',             sub:'Eat well, no rush',                time:'07:15' },
+    { id:'wake',      icon:'💧', name:'Wake up + water',       sub:'Hydrate immediately',              time:'08:00' },
+    { id:'train',     icon:'🏃', name:'Training',              sub:'20–30 min — run or strength',      time:'08:05' },
+    { id:'shower',    icon:'🚿', name:'Cold shower',           sub:'5 min max',                        time:'08:30' },
+    { id:'breakfast', icon:'🍳', name:'Breakfast',             sub:'Eat well, no rush',                time:'08:40' },
   ],
   day: [
     { id:'match',     icon:'⚽', name:'Football match',        sub:'10:15 – ~12:00',                   time:'10:15' },
     { id:'sport',     icon:'🏃', name:'Rest / recovery',       sub:'After the match',                  time:'12:00' },
     { id:'selfedu',   icon:'🧠', name:'Self-education',        sub:'Learn something new',              time:'' },
     { id:'maturita',  icon:'🎓', name:'Prep maturita',         sub:'Study for the exam',               time:'' },
+    { id:'language',  icon:'🗣️', name:'Language learning',     sub:'English or German',                time:'' },
+    { id:'podcast',   icon:'🎧', name:'Listen to a podcast',   sub:'Learn while you walk or travel',   time:'' },
   ],
   evening: [
     { id:'winddown',  icon:'🌙', name:'Wind down',             sub:'Dim lights, calm mode',            time:'21:00' },
@@ -473,7 +477,8 @@ const SATURDAY = {
     { id:'creatine',  icon:'💊', name:'Creatine',              sub:'Take with water',                  time:'21:00' },
     { id:'meditate',  icon:'🧘', name:'Meditation',            sub:'10 min — breath focus',            time:'21:10' },
     { id:'hygiene',   icon:'✨', name:'Skincare & hygiene',    sub:'',                                 time:'21:15' },
-    { id:'sleep',     icon:'😴', name:'Asleep by 21:45',       sub:'8h15 to 06:00',                    time:'21:45' },
+    { id:'read',      icon:'📖', name:'Reading',               sub:'20 min instead of the phone',      time:'21:25' },
+    { id:'sleep',     icon:'😴', name:'Asleep by 21:45',       sub:'7h45 to 05:30',                    time:'21:45' },
   ],
   daily: [
     { id:'noporn',    icon:'🚫', name:'No porn' },
@@ -486,17 +491,18 @@ const SATURDAY = {
 
 const SUNDAY = {
   morning: [
-    { id:'wake',      icon:'💧', name:'Wake up + water',       sub:'Hydrate immediately',              time:'06:00' },
-    { id:'train',     icon:'🏃', name:'Training',              sub:'Run 3.2km @ 5:30/km or strength',  time:'06:10' },
-    { id:'shower',    icon:'🚿', name:'Cold shower',           sub:'5 min max',                        time:'06:35' },
-    { id:'read',      icon:'📖', name:'Reading',               sub:'25–30 min',                        time:'06:40' },
-    { id:'breakfast', icon:'🍳', name:'Breakfast',             sub:'Eat well, no rush',                time:'07:15' },
+    { id:'wake',      icon:'💧', name:'Wake up + water',       sub:'Hydrate immediately',              time:'08:00' },
+    { id:'train',     icon:'🏃', name:'Training',              sub:'20–30 min — run or strength',      time:'08:05' },
+    { id:'shower',    icon:'🚿', name:'Cold shower',           sub:'5 min max',                        time:'08:30' },
+    { id:'breakfast', icon:'🍳', name:'Breakfast',             sub:'Eat well, no rush',                time:'08:40' },
   ],
   day: [
     { id:'sport',     icon:'🏃', name:'Rest / free time',      sub:'Relax and recharge',               time:'10:00' },
     { id:'school',    icon:'📚', name:'School prep (optional)',sub:'Review week / prepare',             time:'16:00' },
     { id:'selfedu',   icon:'🧠', name:'Self-education',        sub:'Learn something new',              time:'' },
     { id:'maturita',  icon:'🎓', name:'Prep maturita',         sub:'Study for the exam',               time:'' },
+    { id:'language',  icon:'🗣️', name:'Language learning',     sub:'English or German',                time:'' },
+    { id:'podcast',   icon:'🎧', name:'Listen to a podcast',   sub:'Learn while you walk or travel',   time:'' },
   ],
   evening: [
     { id:'winddown',  icon:'🌙', name:'Wind down',             sub:'Dim lights, calm mode',            time:'21:00' },
@@ -504,6 +510,7 @@ const SUNDAY = {
     { id:'creatine',  icon:'💊', name:'Creatine',              sub:'Take with water',                  time:'21:00' },
     { id:'meditate',  icon:'🧘', name:'Meditation',            sub:'10 min — breath focus',            time:'21:10' },
     { id:'hygiene',   icon:'✨', name:'Skincare & hygiene',    sub:'',                                 time:'21:15' },
+    { id:'read',      icon:'📖', name:'Reading',               sub:'20 min instead of the phone',      time:'21:25' },
     { id:'sleep',     icon:'😴', name:'Asleep by 21:45',       sub:'7h45 to 05:30',                    time:'21:45' },
   ],
   daily: [
@@ -514,6 +521,17 @@ const SUNDAY = {
     { id:'journal',   icon:'✍️',  name:'Journal done' },
   ]
 };
+
+// Friday and Saturday nights: you sleep in until 08:00, so the evening moves an hour later
+const LATE_EVENING = [
+  { id:'winddown',  icon:'🌙', name:'Wind down',             sub:'Dim lights, calm mode',            time:'22:00' },
+  { id:'nophone',   icon:'📵', name:'No phone',              sub:'Screen off before sleep',          time:'22:00' },
+  { id:'creatine',  icon:'💊', name:'Creatine',              sub:'Take with water',                  time:'22:00' },
+  { id:'meditate',  icon:'🧘', name:'Meditation',            sub:'10 min — breath focus',            time:'22:10' },
+  { id:'hygiene',   icon:'✨', name:'Skincare & hygiene',    sub:'',                                 time:'22:15' },
+  { id:'read',      icon:'📖', name:'Reading',               sub:'20 min instead of the phone',      time:'22:25' },
+  { id:'sleep',     icon:'😴', name:'Asleep by 23:00',       sub:'9h to 08:00',                      time:'23:00' },
+];
 
 const TIPS = [
   'Review one stock or ETF you follow. What changed this week?',
@@ -540,6 +558,8 @@ const SLEEP_OK_MIN = 420, SLEEP_OK_MAX = 540; // counts as done between 7h–9h
 // them, so they're excluded from the total for anything before this.
 const NEW_HABITS_CUTOFF = '2026-07-03';
 const NEW_EXCLUDE_IDS = new Set(['selfedu', 'maturita', 'noalcohol', 'waterdone', 'sleepdur', 'screenok']);
+// Habits added later: earlier days don't count them
+const HABIT_START = { language:'2026-12-20', podcast:'2026-12-20' };
 
 const VIRTUAL_HABITS = [
   { id:'waterdone', icon:'💧', name:'Water goal (2.5L)' },
@@ -590,6 +610,14 @@ function getHabits(mode, key = todayKey()) {
     };
   }
 
+  const dow = dateFromKey(key).getDay();
+  if (dow === 5 || dow === 6) H = { ...H, evening: LATE_EVENING };
+
+  if (mode === 'saturday' && isFootballSeason(dateFromKey(key))) {
+    H = { ...H, morning: H.morning.map(h => h.id === 'train'
+      ? { ...h, name: 'Light warm-up', sub: 'Match day — mobility, save your legs' } : h) };
+  }
+
   if (mode === 'saturday' && !isFootballSeason(dateFromKey(key))) {
     H = {
       ...H,
@@ -610,6 +638,7 @@ function getAllHabits(mode, key) {
   if (key && key < NEW_HABITS_CUTOFF) {
     list = list.filter(h => !NEW_EXCLUDE_IDS.has(h.id));
   }
+  if (key) list = list.filter(h => !(HABIT_START[h.id] > key));
   return list;
 }
 
@@ -699,12 +728,12 @@ function renderToday() {
     badge.className = 'mode-badge mode-saturday';
     badge.textContent = '⚽ Saturday mode';
     heroImg.src = 'https://images.unsplash.com/photo-1735587310850-f89774730c3d?w=860&q=80&auto=format&fit=crop';
-    document.getElementById('morning-time').textContent = '06:00 – 07:45';
+    document.getElementById('morning-time').textContent = '08:00 – 09:00';
   } else if (mode === 'sunday') {
     badge.className = 'mode-badge mode-sunday';
     badge.textContent = '☁️ Sunday mode';
     heroImg.src = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=860&q=80&auto=format&fit=crop';
-    document.getElementById('morning-time').textContent = '06:00 – 07:45';
+    document.getElementById('morning-time').textContent = '08:00 – 09:00';
   } else {
     badge.className = 'mode-badge mode-weekday';
     badge.textContent = '💼 Weekday mode';
@@ -712,6 +741,8 @@ function renderToday() {
     document.getElementById('morning-time').textContent = '05:30 – 06:30';
   }
 
+  const lateEve = [5, 6].includes(new Date().getDay());
+  document.getElementById('evening-time').textContent = lateEve ? '22:00 – 23:00' : '21:00 – 21:45';
   document.getElementById('list-morning').innerHTML = H.morning.map(h => renderRow(h, d.habits[h.id])).join('');
   document.getElementById('list-day').innerHTML     = H.day.map(h => renderRow(h, d.habits[h.id])).join('');
   document.getElementById('list-evening').innerHTML = H.evening.map(h => renderRow(h, d.habits[h.id])).join('');
@@ -834,7 +865,7 @@ function renderStreak() {
 }
 
 // ─── JOURNAL ───
-const J_FIELDS = ['happened', 'better', 'short', 'long'];
+const J_FIELDS = ['happened', 'improved', 'better', 'short', 'long'];
 let journalKey = null; // the day whose text is in the boxes
 
 function setToday() {
@@ -882,7 +913,7 @@ function renderCatchup() {
   const VIRTUAL_IDS = VIRTUAL_HABITS.map(h => h.id);
   const yHabits = getAllHabits(yMode, yKey).filter(h => h.id !== 'journal' && !VIRTUAL_IDS.includes(h.id));
   const missed = yHabits.filter(h => !(yState?.habits?.[h.id]));
-  const journalMissing = !(yState?.journal && (yState.journal.happened || yState.journal.better || yState.journal.short || yState.journal.long));
+  const journalMissing = !J_FIELDS.some(f => yState?.journal?.[f]);
   const missedCount = missed.length + (journalMissing ? 1 : 0);
 
   if (missedCount === 0) {
@@ -920,6 +951,7 @@ function renderCatchup() {
       <div id="catchup-journal-form" style="display:none">
         <div class="journal-body">
           <div class="jprompt"><div class="jlabel">What happened</div><textarea class="jinput" id="cj-happened" rows="2"></textarea></div>
+          <div class="jprompt"><div class="jlabel">What did I do better than yesterday?</div><textarea class="jinput" id="cj-improved" rows="2"></textarea></div>
           <div class="jprompt"><div class="jlabel">What could have been better</div><textarea class="jinput" id="cj-better" rows="2"></textarea></div>
           <div class="jprompt"><div class="jlabel">Short-term goals</div><textarea class="jinput" id="cj-short" rows="2"></textarea></div>
           <div class="jprompt"><div class="jlabel">Long-term goals</div><textarea class="jinput" id="cj-long" rows="2"></textarea></div>
@@ -938,13 +970,9 @@ function toggleCatchupJournal() {
 
 function saveCatchupJournal(key) {
   const d = stateFor(key);
-  d.journal = {
-    happened: document.getElementById('cj-happened').value,
-    better:   document.getElementById('cj-better').value,
-    short:    document.getElementById('cj-short').value,
-    long:     document.getElementById('cj-long').value,
-  };
-  d.habits['journal'] = !!(d.journal.happened || d.journal.better || d.journal.short || d.journal.long);
+  d.journal = {};
+  J_FIELDS.forEach(f => { d.journal[f] = document.getElementById('cj-' + f).value; });
+  d.habits['journal'] = J_FIELDS.some(f => d.journal[f]);
   saveState();
   renderToday();
   showToast("Yesterday's journal saved ✓");
@@ -1015,7 +1043,7 @@ function renderJournalEntries() {
     const s = state[k]; const j = s?.journal || {};
     const mode = modeOf(k);
     const { done: cnt, total } = dayScore(k);
-    const hasJ = j.happened || j.better || j.short || j.long;
+    const hasJ = J_FIELDS.some(f => j[f]);
     if (cnt === 0 && !hasJ) return '';
     const pct = Math.round(cnt / total * 100);
     let bc = 'badge-miss', bt = 'Missed';
@@ -1033,6 +1061,7 @@ function renderJournalEntries() {
       </div>
       <div class="j-entry-body" id="ebody-${k}">
         ${j.happened ? `<div class="j-field-label">What happened</div><div class="j-field-text">${esc(j.happened)}</div>` : ''}
+        ${j.improved ? `<div class="j-field-label">Better than yesterday</div><div class="j-field-text">${esc(j.improved)}</div>` : ''}
         ${j.better   ? `<div class="j-field-label">What could be better</div><div class="j-field-text">${esc(j.better)}</div>` : ''}
         ${j.short    ? `<div class="j-field-label">Short-term goals</div><div class="j-field-text">${esc(j.short)}</div>` : ''}
         ${j.long     ? `<div class="j-field-label">Long-term goals</div><div class="j-field-text">${esc(j.long)}</div>` : ''}
