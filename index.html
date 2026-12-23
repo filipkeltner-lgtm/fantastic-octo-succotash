@@ -574,6 +574,7 @@ let state = {}, calYear, calMonth, catchupOpen = false;
 // scored, so old days keep their score when a break starts or ends.
 const SCHOOL_BREAKS = [
   { from:'2026-07-01', to:'2026-08-31' }, // summer holidays
+  { from:'2026-12-23', to:'2027-01-04' }, // Christmas break
 ];
 function isSchoolBreak(key = todayKey()) { return SCHOOL_BREAKS.some(b => key >= b.from && key <= b.to); }
 
