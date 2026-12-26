@@ -180,6 +180,25 @@ body { font-family: 'Outfit', sans-serif; color: var(--text); min-height: 100vh;
 .save-btn { display: block; width: calc(100% - 28px); margin: 10px 14px 14px; background: var(--lime); color: #06060e; border: none; border-radius: var(--rxs); padding: 14px; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; transition: opacity 0.12s, transform 0.1s; }
 .save-btn:active { transform: scale(0.98); opacity: 0.88; }
 
+/* GOALS / REVIEW / GRADUATE */
+.goals-card { margin: 0 16px 14px; background: var(--s1); border: 1px solid var(--border); border-left: 2px solid var(--lime); border-radius: var(--rsm); padding: 14px; }
+.goals-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.goals-title { font-size: 13px; font-weight: 700; color: var(--lime); }
+.goals-edit { background: transparent; border: 1px solid var(--border2); color: var(--t2); border-radius: 20px; padding: 6px 14px; font-family: 'Outfit', sans-serif; font-size: 12px; cursor: pointer; }
+.goals-text { font-size: 14px; line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.goals-text.empty { color: var(--t3); }
+.goals-focus { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--t2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.goals-focus b { color: var(--gold); font-weight: 600; }
+.review-sum { padding: 12px 14px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.review-sum div { background: var(--s2); border-radius: var(--rxs); padding: 10px; font-size: 12px; color: var(--t2); line-height: 1.35; }
+.review-sum b { display: block; font-size: 16px; color: var(--text); font-weight: 700; margin-bottom: 2px; overflow-wrap: anywhere; }
+.grad-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.grad-row:last-child { border-bottom: 0; }
+.grad-name { flex: 1; }
+.grad-pct { font-size: 12px; color: var(--t2); }
+.grad-btn { background: var(--lime); color: #06060e; border: 0; border-radius: 20px; padding: 8px 14px; font-family: 'Outfit', sans-serif; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.grad-btn.ghost { background: transparent; color: var(--t2); border: 1px solid var(--border2); font-weight: 500; }
+
 /* TOAST */
 .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-70px); background: var(--lime); color: #06060e; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 9px 18px; border-radius: 30px; font-weight: 500; transition: transform 0.26s cubic-bezier(0.4,0,0.2,1); z-index: 999; white-space: nowrap; }
 .toast.show { transform: translateX(-50%) translateY(0); }
@@ -303,6 +322,13 @@ body { font-family: 'Outfit', sans-serif; color: var(--text); min-height: 100vh;
     <div class="prog-box" style="--p:0"><div class="prog-val" style="color:var(--teal)" id="prog-pct">0%</div><div class="prog-lbl">Complete</div></div>
   </div>
 
+  <div class="goals-card">
+    <div class="goals-head"><span class="goals-title">🎯 Long-term goals</span><button class="goals-edit" id="goals-edit" onclick="toggleGoals()">Edit</button></div>
+    <div class="goals-text" id="goals-text"></div>
+    <textarea class="jinput" id="goals-input" rows="4" placeholder="1 year / 5 years — what are you working towards?" style="display:none"></textarea>
+    <div class="goals-focus" id="goals-focus" hidden></div>
+  </div>
+
   <div class="section"><div class="sec-label"><span class="sec-tag tg-lime" id="morning-tag">🌅 Morning</span><span class="sec-time" id="morning-time">05:30 – 06:30</span></div><div class="card" id="list-morning"></div></div>
   <div class="section"><div class="sec-label"><span class="sec-tag tg-gold">☀️ Daytime</span><span class="sec-time" id="day-time">08:00 – 19:00</span></div><div class="card" id="list-day"></div></div>
   <div class="section"><div class="sec-label"><span class="sec-tag tg-teal">🌙 Evening</span><span class="sec-time" id="evening-time">21:00 – 21:45</span></div><div class="card" id="list-evening"></div></div>
@@ -346,6 +372,19 @@ body { font-family: 'Outfit', sans-serif; color: var(--text); min-height: 100vh;
     </div></div>
   </div>
 
+  <div class="section" id="review-section" hidden>
+    <div class="sec-label"><span class="sec-tag tg-gold">🗓️ Week review</span><span class="sec-time" id="review-when"></span></div>
+    <div class="card">
+      <div class="review-sum" id="review-sum"></div>
+      <div class="journal-body">
+        <div class="jprompt"><div class="jlabel">What went well this week?</div><textarea class="jinput" id="w-good" placeholder="Wins, things you're proud of..." rows="2"></textarea></div>
+        <div class="jprompt"><div class="jlabel">What went wrong?</div><textarea class="jinput" id="w-bad" placeholder="Be honest, no judging..." rows="2"></textarea></div>
+        <div class="jprompt"><div class="jlabel">One thing to fix next week</div><textarea class="jinput" id="w-fix" placeholder="Just one — it shows under your goals all week" rows="2"></textarea></div>
+      </div>
+      <button class="save-btn" onclick="saveReview()">Save Week Review</button>
+    </div>
+  </div>
+
   <div class="section" style="margin-bottom:20px">
     <div class="sec-label"><span class="sec-tag tg-lime">✍️ Daily Journal</span></div>
     <div class="card">
@@ -354,7 +393,6 @@ body { font-family: 'Outfit', sans-serif; color: var(--text); min-height: 100vh;
         <div class="jprompt"><div class="jlabel">What did I do better than yesterday?</div><textarea class="jinput" id="j-improved" placeholder="One thing, even a small one..." rows="2"></textarea></div>
         <div class="jprompt"><div class="jlabel">What could have been better</div><textarea class="jinput" id="j-better" placeholder="Be honest with yourself..." rows="2"></textarea></div>
         <div class="jprompt"><div class="jlabel">Short-term goals</div><textarea class="jinput" id="j-short" placeholder="This week / month..." rows="2"></textarea></div>
-        <div class="jprompt"><div class="jlabel">Long-term goals</div><textarea class="jinput" id="j-long" placeholder="1 year / 5 years..." rows="2"></textarea></div>
       </div>
       <button class="save-btn" onclick="saveJournal()">Save Today's Entry</button>
     </div>
@@ -398,11 +436,13 @@ body { font-family: 'Outfit', sans-serif; color: var(--text); min-height: 100vh;
     <div class="heatmap"><div class="hm-bars" id="hm-bars"></div><div style="display:flex;gap:5px" id="hm-days"></div></div>
     <div class="section"><div class="sec-label"><span class="sec-tag tg-lime">✅ Habit completion rate</span></div></div>
     <div class="habit-bars" id="habit-bars"></div>
+    <div class="section"><div class="sec-label"><span class="sec-tag tg-lime">🎓 Graduate habits</span></div></div>
+    <div class="invest-card" id="grad-card"></div>
     <div class="section"><div class="sec-label"><span class="sec-tag tg-teal">📈 Today's investing focus</span></div></div>
     <div class="invest-card"><div class="invest-label">Daily reminder</div><div class="invest-text" id="invest-tip"></div></div>
     <div class="section"><div class="sec-label"><span class="sec-tag tg-teal">💾 Backup</span></div></div>
     <div class="invest-card">
-      <div class="invest-text">Your history is stored only on this phone. Export a file to keep a copy, or import one here. Importing adds to what you have and never deletes days.</div>
+      <div class="invest-text">Your history is stored only on this phone. Export a file every week to keep a copy, or import one here. Importing adds to what you have and never deletes days.</div>
       <div class="backup-btns">
         <button class="backup-btn main" onclick="exportBackup()">Export</button>
         <button class="backup-btn" onclick="document.getElementById('backup-file').click()">Import</button>
@@ -614,6 +654,11 @@ function getHabits(mode, key = todayKey()) {
   const dow = dateFromKey(key).getDay();
   if (dow === 5 || dow === 6) H = { ...H, evening: LATE_EVENING };
 
+  if (Object.keys(settings.graduated).length) {
+    const keep = h => !isGraduated(h.id, key);
+    H = { ...H, morning: H.morning.filter(keep), day: H.day.filter(keep), evening: H.evening.filter(keep), daily: H.daily.filter(keep) };
+  }
+
   if (mode === 'saturday' && isFootballSeason(dateFromKey(key))) {
     H = { ...H, morning: H.morning.map(h => h.id === 'train'
       ? { ...h, name: 'Light warm-up', sub: 'Match day — mobility, save your legs' } : h) };
@@ -668,13 +713,26 @@ function updateDerivedHabits(d) {
 }
 function saveState() { localStorage.setItem('filip_v5', JSON.stringify(state)); }
 
+// Goals and graduated habits: not tied to a day
+let settings = { graduated:{} };
+function loadSettings() {
+  try { settings = { graduated:{}, ...JSON.parse(localStorage.getItem('filip_settings') || '{}') }; } catch {}
+  if (typeof settings.goals !== 'string') { // first time: start from the latest goals written in the journal
+    const k = Object.keys(state).sort().reverse().find(k => state[k]?.journal?.long?.trim());
+    settings.goals = k ? state[k].journal.long.trim() : '';
+    saveSettings();
+  }
+}
+function saveSettings() { localStorage.setItem('filip_settings', JSON.stringify(settings)); }
+function isGraduated(id, key) { const g = settings.graduated[id]; return !!g && key >= g; }
+
 function esc(t) { return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 // Done / total for one day
 function modeOf(k) { return state[k]?.mode || getDayMode(dateFromKey(k)); }
 function dayScore(k) {
   const total = getAllHabits(modeOf(k), k).length;
-  const done = Math.min(Object.values(state[k]?.habits || {}).filter(Boolean).length, total);
+  const done = Math.min(Object.entries(state[k]?.habits || {}).filter(([id, v]) => v && !isGraduated(id, k)).length, total);
   return { done, total, counts: done / total >= STREAK_THRESHOLD };
 }
 
@@ -718,7 +776,7 @@ function renderToday() {
   updateDerivedHabits(d);
   const mode = getTodayMode();
   d.mode = mode;
-  const H = getHabits(mode);
+  const H = getHabits(mode, todayKey());
   const ALL = getAllHabits(mode, todayKey());
   const TOTAL = ALL.length;
 
@@ -749,7 +807,7 @@ function renderToday() {
   document.getElementById('list-evening').innerHTML = H.evening.map(h => renderRow(h, d.habits[h.id])).join('');
   document.getElementById('list-daily').innerHTML   = H.daily.map(h => renderChip(h, d.habits[h.id])).join('');
 
-  const done = Math.min(Object.values(d.habits).filter(Boolean).length, TOTAL);
+  const done = Math.min(Object.entries(d.habits).filter(([id, v]) => v && !isGraduated(id, todayKey())).length, TOTAL);
   const pct  = Math.round(done / TOTAL * 100);
   document.getElementById('prog-done').textContent = done;
   document.getElementById('prog-left').textContent = TOTAL - done;
@@ -866,7 +924,9 @@ function renderStreak() {
 }
 
 // ─── JOURNAL ───
-const J_FIELDS = ['happened', 'improved', 'better', 'short', 'long'];
+const J_FIELDS = ['happened', 'improved', 'better', 'short', 'long']; // everything a day can hold
+const FORM_FIELDS = ['happened', 'improved', 'better', 'short'];       // boxes on screen (goals live at the top)
+const R_FIELDS = ['good', 'bad', 'fix'];
 let journalKey = null; // the day whose text is in the boxes
 
 function setToday() {
@@ -879,15 +939,17 @@ function loadJournal() {
   journalKey = todayKey();
   setToday();
   const j = dayState().journal || {};
-  J_FIELDS.forEach(f => { document.getElementById('j-' + f).value = j[f] || ''; });
+  FORM_FIELDS.forEach(f => { document.getElementById('j-' + f).value = j[f] || ''; });
+  loadReview();
+  renderGoals();
 }
 
 // Runs on every keystroke, so text is never lost. Saves to the day the text
 // was started on, even if midnight passes while writing.
 function storeJournal() {
   const d = stateFor(journalKey);
-  d.journal = {};
-  J_FIELDS.forEach(f => { d.journal[f] = document.getElementById('j-' + f).value; });
+  d.journal = { ...d.journal };
+  FORM_FIELDS.forEach(f => { d.journal[f] = document.getElementById('j-' + f).value; });
   d.habits['journal'] = J_FIELDS.some(f => d.journal[f]);
   saveState();
 }
@@ -900,6 +962,105 @@ function saveJournal() {
 // New day while the app stayed open
 function checkNewDay() {
   if (journalKey !== todayKey() && document.activeElement?.tagName !== 'TEXTAREA') renderToday();
+}
+
+// ─── GOALS ───
+function toggleGoals() {
+  const input = document.getElementById('goals-input');
+  const editing = input.style.display === 'none';
+  input.style.display = editing ? 'block' : 'none';
+  document.getElementById('goals-text').style.display = editing ? 'none' : 'block';
+  document.getElementById('goals-edit').textContent = editing ? 'Done' : 'Edit';
+  if (editing) { input.value = settings.goals; input.focus(); }
+  else { settings.goals = input.value.trim(); saveSettings(); renderGoals(); showToast('Goals saved ✓'); }
+}
+function renderGoals() {
+  const t = document.getElementById('goals-text');
+  t.textContent = settings.goals || 'Tap Edit and write what you are working towards — 1 year, 5 years.';
+  t.classList.toggle('empty', !settings.goals);
+  // This week's focus: the fix from the latest week review in the last 7 days
+  const today = todayKey(), from = new Date(); from.setDate(from.getDate() - 7);
+  const k = Object.keys(state).sort().reverse().find(k => k <= today && k >= dateKey(from) && state[k]?.review?.fix?.trim());
+  const el = document.getElementById('goals-focus');
+  el.hidden = !k;
+  if (k) el.innerHTML = `<b>This week's focus:</b> ${esc(state[k].review.fix.trim())}`;
+}
+
+// ─── WEEK REVIEW (on Sunday, or Monday if Sunday's is missing) ───
+let reviewKey = null;
+function weekSummary(sun) {
+  const keys = [];
+  for (let i = 6; i >= 0; i--) { const d = dateFromKey(sun); d.setDate(d.getDate() - i); keys.push(dateKey(d)); }
+  const logged = keys.filter(k => state[k]);
+  let done = 0, total = 0;
+  const rate = {};
+  logged.forEach(k => {
+    const sc = dayScore(k); done += sc.done; total += sc.total;
+    getAllHabits(modeOf(k), k).forEach(h => {
+      if (h.id === 'journal' || VIRTUAL_HABITS.some(v => v.id === h.id)) return;
+      const r = rate[h.id] || (rate[h.id] = { h, n:0, y:0 });
+      r.n++; if (state[k].habits?.[h.id]) r.y++;
+    });
+  });
+  const list = Object.values(rate).filter(r => r.n >= 2).map(r => ({ ...r, p: Math.round(r.y / r.n * 100) }));
+  list.sort((a, b) => b.p - a.p);
+  return { avg: total ? Math.round(done / total * 100) : 0, ok: logged.filter(k => dayScore(k).counts).length,
+           best: list[0], worst: list[list.length - 1] };
+}
+function loadReview() {
+  const now = new Date(), y = yesterdayKey();
+  reviewKey = now.getDay() === 0 ? todayKey()
+    : (now.getDay() === 1 && !R_FIELDS.some(f => state[y]?.review?.[f])) ? y : null;
+  document.getElementById('review-section').hidden = !reviewKey;
+  if (!reviewKey) return;
+  const s = weekSummary(reviewKey);
+  document.getElementById('review-when').textContent = reviewKey === todayKey() ? 'Sunday' : 'Last week';
+  const habit = r => r ? `${r.h.icon} ${esc(r.h.name)}` : '–';
+  document.getElementById('review-sum').innerHTML = `
+    <div><b>${s.avg}%</b>Average this week</div>
+    <div><b>${s.ok} / 7</b>Days at 75%+</div>
+    <div><b>${habit(s.best)}</b>Best${s.best ? ` · ${s.best.p}%` : ''}</div>
+    <div><b>${habit(s.worst)}</b>Weakest${s.worst ? ` · ${s.worst.p}%` : ''}</div>`;
+  const r = state[reviewKey]?.review || {};
+  R_FIELDS.forEach(f => { document.getElementById('w-' + f).value = r[f] || ''; });
+}
+function storeReview() {
+  if (!reviewKey) return;
+  const d = stateFor(reviewKey);
+  d.review = {};
+  R_FIELDS.forEach(f => { d.review[f] = document.getElementById('w-' + f).value; });
+  saveState();
+}
+function saveReview() { storeReview(); renderGoals(); showToast('Week review saved ✓'); }
+
+// ─── GRADUATE HABITS ───
+// Done on 90%+ of the last 30 days → offer to take it off the daily list
+function renderGraduation() {
+  const today = todayKey(), from = new Date(); from.setDate(from.getDate() - 30);
+  const keys = Object.keys(state).filter(k => k <= today && k > dateKey(from));
+  const skip = new Set(['journal', ...VIRTUAL_HABITS.map(h => h.id)]);
+  const seen = new Map();
+  keys.forEach(k => getAllHabits(modeOf(k), k).forEach(h => {
+    if (skip.has(h.id)) return;
+    const r = seen.get(h.id) || { h, n:0, y:0 }; r.n++; if (state[k].habits?.[h.id]) r.y++; seen.set(h.id, r);
+  }));
+  const ready = [...seen.values()].filter(r => !settings.graduated[r.h.id] && r.n >= 20 && r.y / r.n >= 0.9).sort((a, b) => b.y / b.n - a.y / a.n);
+  const ALLH = [WEEKDAY, SATURDAY, SUNDAY].flatMap(H => [...H.morning, ...H.day, ...H.evening, ...H.daily]);
+  const grads = Object.entries(settings.graduated).map(([id, since]) => ({ h: ALLH.find(h => h.id === id) || { id, icon:'✓', name:id }, since }));
+  const row = (h, right) => `<div class="grad-row"><span class="grad-name">${h.icon} ${esc(h.name)}</span>${right}</div>`;
+  document.getElementById('grad-card').innerHTML = `
+    <div class="invest-text">Done on 90%+ of days for a month? It's part of you now. Graduate it to take it off your daily list. Past days keep their score.</div>
+    ${ready.length ? ready.map(r => row(r.h, `<span class="grad-pct">${Math.round(r.y / r.n * 100)}%</span><button class="grad-btn" onclick="graduate('${r.h.id}')">Graduate</button>`)).join('')
+      : '<div class="invest-text" style="margin-top:10px;color:var(--t3)">Nothing ready yet. Keep going!</div>'}
+    ${grads.length ? `<div class="invest-label" style="margin-top:14px">Graduated</div>` + grads.map(g => row(g.h, `<span class="grad-pct">since ${dateFromKey(g.since).getDate()} ${MONTHS[dateFromKey(g.since).getMonth()].slice(0,3)}</span><button class="grad-btn ghost" onclick="ungraduate('${g.h.id}')">Bring back</button>`)).join('') : ''}`;
+}
+function graduate(id) {
+  settings.graduated[id] = todayKey(); saveSettings();
+  renderToday(); renderStats(); showToast('Graduated 🎓');
+}
+function ungraduate(id) {
+  delete settings.graduated[id]; saveSettings();
+  renderToday(); renderStats(); showToast('Back on your list');
 }
 
 // ─── CATCH-UP (yesterday) ───
@@ -955,7 +1116,6 @@ function renderCatchup() {
           <div class="jprompt"><div class="jlabel">What did I do better than yesterday?</div><textarea class="jinput" id="cj-improved" rows="2"></textarea></div>
           <div class="jprompt"><div class="jlabel">What could have been better</div><textarea class="jinput" id="cj-better" rows="2"></textarea></div>
           <div class="jprompt"><div class="jlabel">Short-term goals</div><textarea class="jinput" id="cj-short" rows="2"></textarea></div>
-          <div class="jprompt"><div class="jlabel">Long-term goals</div><textarea class="jinput" id="cj-long" rows="2"></textarea></div>
         </div>
         <button class="save-btn" onclick="saveCatchupJournal('${yKey}')">Save Yesterday's Entry</button>
       </div>`;
@@ -971,8 +1131,8 @@ function toggleCatchupJournal() {
 
 function saveCatchupJournal(key) {
   const d = stateFor(key);
-  d.journal = {};
-  J_FIELDS.forEach(f => { d.journal[f] = document.getElementById('cj-' + f).value; });
+  d.journal = { ...d.journal };
+  FORM_FIELDS.forEach(f => { d.journal[f] = document.getElementById('cj-' + f).value; });
   d.habits['journal'] = J_FIELDS.some(f => d.journal[f]);
   saveState();
   renderToday();
@@ -1044,7 +1204,9 @@ function renderJournalEntries() {
     const s = state[k]; const j = s?.journal || {};
     const mode = modeOf(k);
     const { done: cnt, total } = dayScore(k);
-    const hasJ = J_FIELDS.some(f => j[f]);
+    const rv = s?.review || {};
+    const hasR = R_FIELDS.some(f => rv[f]);
+    const hasJ = J_FIELDS.some(f => j[f]) || hasR;
     if (cnt === 0 && !hasJ) return '';
     const pct = Math.round(cnt / total * 100);
     let bc = 'badge-miss', bt = 'Missed';
@@ -1066,6 +1228,10 @@ function renderJournalEntries() {
         ${j.better   ? `<div class="j-field-label">What could be better</div><div class="j-field-text">${esc(j.better)}</div>` : ''}
         ${j.short    ? `<div class="j-field-label">Short-term goals</div><div class="j-field-text">${esc(j.short)}</div>` : ''}
         ${j.long     ? `<div class="j-field-label">Long-term goals</div><div class="j-field-text">${esc(j.long)}</div>` : ''}
+        ${hasR ? `<div class="j-field-label" style="color:var(--gold)">Week review</div>` : ''}
+        ${rv.good ? `<div class="j-field-label">Went well</div><div class="j-field-text">${esc(rv.good)}</div>` : ''}
+        ${rv.bad  ? `<div class="j-field-label">Went wrong</div><div class="j-field-text">${esc(rv.bad)}</div>` : ''}
+        ${rv.fix  ? `<div class="j-field-label">Fix next week</div><div class="j-field-text">${esc(rv.fix)}</div>` : ''}
         ${!hasJ ? '<div class="j-field-text" style="color:var(--t3);font-size:11px">No journal written this day.</div>' : ''}
       </div>
     </div>`;
@@ -1147,7 +1313,7 @@ function renderStats() {
   }
 
   // Use weekday habits for the bar chart (most comprehensive)
-  const allH = getAllHabits('weekday', todayKey());
+  const allH = getAllHabits('weekday', todayKey()).filter(h => !settings.graduated[h.id]);
   const idsByDay = new Map(keys.map(k => [k, new Set(getAllHabits(modeOf(k), k).map(h => h.id))]));
   document.getElementById('habit-bars').innerHTML = allH.map(h => {
     // Only count days on which this habit was actually on the list
@@ -1162,12 +1328,13 @@ function renderStats() {
   }).join('');
 
   document.getElementById('invest-tip').textContent = TIPS[new Date().getDate() % TIPS.length];
+  renderGraduation();
 }
 
 // ─── BACKUP ───
 async function exportBackup() {
   const name = `filip-backup-${todayKey()}.json`;
-  const text = JSON.stringify({ app:'filip-daily-os', version:1, exported:new Date().toISOString(), days:state });
+  const text = JSON.stringify({ app:'filip-daily-os', version:1, exported:new Date().toISOString(), days:state, settings });
   const file = new File([text], name, { type:'application/json' });
   if (navigator.canShare?.({ files:[file] })) {
     try { await navigator.share({ files:[file] }); return; }
@@ -1186,6 +1353,10 @@ function cleanDay(k, raw) {
     mode: ['weekday','saturday','sunday'].includes(raw.mode) ? raw.mode : getDayMode(dateFromKey(k)) };
   Object.entries(raw.habits || {}).forEach(([id, v]) => { if (/^[a-z0-9_-]+$/i.test(id)) day.habits[id] = !!v; });
   J_FIELDS.forEach(f => { if (typeof raw.journal?.[f] === 'string') day.journal[f] = raw.journal[f]; });
+  if (raw.review && typeof raw.review === 'object') {
+    day.review = {};
+    R_FIELDS.forEach(f => { if (typeof raw.review[f] === 'string') day.review[f] = raw.review[f]; });
+  }
   return day;
 }
 
@@ -1195,6 +1366,10 @@ function mergeDay(mine, theirs) {
   Object.entries(mine.habits || {}).forEach(([id, v]) => { out.habits[id] = !!(v || out.habits[id]); });
   J_FIELDS.forEach(f => { if (mine.journal?.[f]) out.journal[f] = mine.journal[f]; });
   ['water','screentime','sleepMinutes'].forEach(f => { out[f] = mine[f] || theirs[f]; });
+  if (mine.review || theirs.review) {
+    out.review = { ...theirs.review };
+    R_FIELDS.forEach(f => { if (mine.review?.[f]) out.review[f] = mine.review[f]; });
+  }
   return out;
 }
 
@@ -1213,6 +1388,14 @@ async function importBackup(input) {
       n++;
     });
     state = next; saveState();
+    const t = data.settings;
+    if (t && typeof t === 'object') {
+      if (!settings.goals && typeof t.goals === 'string') settings.goals = t.goals;
+      Object.entries(t.graduated || {}).forEach(([id, since]) => {
+        if (/^[a-z0-9_-]+$/i.test(id) && /^\d{4}-\d{2}-\d{2}$/.test(since) && !(settings.graduated[id] <= since)) settings.graduated[id] = since;
+      });
+      saveSettings();
+    }
     journalKey = null; // reload today's text
     renderToday(); renderStats();
     showToast(`${n} days imported ✓`);
@@ -1241,8 +1424,11 @@ function init() {
   const now = new Date();
   calYear = now.getFullYear(); calMonth = now.getMonth();
   loadState();
+  loadSettings();
   renderToday();
-  J_FIELDS.forEach(f => document.getElementById('j-' + f).addEventListener('input', storeJournal));
+  FORM_FIELDS.forEach(f => document.getElementById('j-' + f).addEventListener('input', storeJournal));
+  R_FIELDS.forEach(f => document.getElementById('w-' + f).addEventListener('input', storeReview));
+  document.getElementById('goals-input').addEventListener('input', e => { settings.goals = e.target.value; saveSettings(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNewDay(); });
   setInterval(checkNewDay, 60000);
   navigator.storage?.persist?.().catch(() => {}); // ask the browser not to clear our data
